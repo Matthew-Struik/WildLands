@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dvjdj2bgn23va"]
+
+[ext_resource type="Script" uid="uid://be3cbrrykuatk" path="res://scripts/tree.gd" id="1_0vwjc"]
+
+[sub_resource type="StandardMaterial3D" id="BarkMaterial"]
+albedo_color = Color(0.35, 0.21, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="RootFlareMesh"]
+material = SubResource("BarkMaterial")
+top_radius = 0.29
+height = 0.85
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id="TrunkMesh"]
+material = SubResource("BarkMaterial")
+top_radius = 0.24
+bottom_radius = 0.42
+height = 2.8
+radial_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="BranchMaterial"]
+albedo_color = Color(0.43, 0.27, 0.14, 1)
+
+[sub_resource type="CylinderMesh" id="BranchMesh"]
+material = SubResource("BranchMaterial")
+top_radius = 0.055
+bottom_radius = 0.12
+height = 1.0
+radial_segments = 7
+
+[sub_resource type="StandardMaterial3D" id="CanopyMaterial"]
+albedo_color = Color(0.2, 0.48, 0.15, 1)
+
+[sub_resource type="SphereMesh" id="CanopyMainMesh"]
+material = SubResource("CanopyMaterial")
+radius = 1.0
+height = 2.1
+radial_segments = 12
+rings = 7
+
+[sub_resource type="StandardMaterial3D" id="CanopyLightMaterial"]
+albedo_color = Color(0.28, 0.56, 0.19, 1)
+
+[sub_resource type="SphereMesh" id="CanopyClusterMesh"]
+material = SubResource("CanopyLightMaterial")
+radius = 0.78
+height = 1.55
+radial_segments = 11
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="CanopyShadeMaterial"]
+albedo_color = Color(0.16, 0.4, 0.12, 1)
+
+[sub_resource type="SphereMesh" id="CanopyTopMesh"]
+material = SubResource("CanopyLightMaterial")
+radius = 0.62
+height = 1.25
+radial_segments = 11
+rings = 6
+
+[sub_resource type="CylinderShape3D" id="TreeCollision"]
+height = 2.8
+radius = 0.43
+
+[node name="Tree" type="StaticBody3D" unique_id=12354637]
+script = ExtResource("1_0vwjc")
+
+[node name="RootFlare" type="MeshInstance3D" parent="." unique_id=1805106846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+mesh = SubResource("RootFlareMesh")
+
+[node name="Trunk" type="MeshInstance3D" parent="." unique_id=484487985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("TrunkMesh")
+
+[node name="BranchEast" type="MeshInstance3D" parent="." unique_id=2032196662]
+transform = Transform3D(0.60181504, 0.79863554, 0, -0.79863554, 0.60181504, 0, 0, 0, 1, 0.34, 1.72, 0)
+mesh = SubResource("BranchMesh")
+
+[node name="BranchWest" type="MeshInstance3D" parent="." unique_id=1124831817]
+transform = Transform3D(0.60181504, -0.79863554, 0, 0.79863554, 0.60181504, 0, 0, 0, 1, -0.34, 1.72, 0)
+mesh = SubResource("BranchMesh")
+
+[node name="BranchFront" type="MeshInstance3D" parent="." unique_id=1533747253]
+transform = Transform3D(1, 0, 0, 0, 0.60181504, -0.79863554, 0, 0.79863554, 0.60181504, 0, 1.72, 0.34)
+mesh = SubResource("BranchMesh")
+
+[node name="BranchBack" type="MeshInstance3D" parent="." unique_id=1849402359]
+transform = Transform3D(1, 0, 0, 0, 0.60181504, 0.79863554, 0, -0.79863554, 0.60181504, 0, 1.72, -0.34)
+mesh = SubResource("BranchMesh")
+
+[node name="Leaves" type="MeshInstance3D" parent="." unique_id=1235790944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+mesh = SubResource("CanopyMainMesh")
+
+[node name="LeafClusterEast" type="MeshInstance3D" parent="." unique_id=1652908945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, 2.94, 0.08)
+mesh = SubResource("CanopyClusterMesh")
+
+[node name="LeafClusterWest" type="MeshInstance3D" parent="." unique_id=1204803902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 2.94, -0.08)
+mesh = SubResource("CanopyClusterMesh")
+
+[node name="LeafClusterFront" type="MeshInstance3D" parent="." unique_id=1329425369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 2.86, 0.61)
+mesh = SubResource("CanopyClusterMesh")
+
+[node name="LeafClusterBack" type="MeshInstance3D" parent="." unique_id=980979479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 2.86, -0.61)
+material_override = SubResource("CanopyShadeMaterial")
+mesh = SubResource("CanopyClusterMesh")
+
+[node name="LeafTop" type="MeshInstance3D" parent="." unique_id=1555911415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+mesh = SubResource("CanopyTopMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1855619947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("TreeCollision")

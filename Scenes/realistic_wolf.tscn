@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bnuru6411nr6"]
+
+[ext_resource type="PackedScene" uid="uid://sj8my2d5t452" path="res://Scenes/Dire_Wolf_Lite.glb" id="1_w12rp"]
+
+[node name="Dire_Wolf_Lite" unique_id=1546013825 instance=ExtResource("1_w12rp")]

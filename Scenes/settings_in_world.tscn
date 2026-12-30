@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b6lu0rwmm3u55"]
+
+[ext_resource type="Script" uid="uid://dogaayinomss6" path="res://scripts/settings_in_world.gd" id="1_sylvy"]
+
+[node name="Settings in world" type="Control" unique_id=1215548276]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sylvy")
+
+[node name="Background" type="ColorRect" parent="." unique_id=716670439]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.09411765, 0.1254902, 0.8)
+
+[node name="MenuContainer" type="VBoxContainer" parent="." unique_id=1960259979]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MenuContainer" unique_id=438767233]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="SensitivityLabel" type="Label" parent="MenuContainer" unique_id=1910853871]
+layout_mode = 2
+text = "Mouse Sensitivity: 50%"
+
+[node name="SensitivitySlider" type="HSlider" parent="MenuContainer" unique_id=1867001846]
+layout_mode = 2
+min_value = 10.0
+value = 50.0
+
+[node name="BackButton" type="Button" parent="MenuContainer" unique_id=1085500289]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+keep_pressed_outside = true
+text = "Back"
+
+[connection signal="value_changed" from="MenuContainer/SensitivitySlider" to="." method="_on_sensitivity_slider_value_changed"]
+[connection signal="pressed" from="MenuContainer/BackButton" to="." method="_on_back_button_pressed"]

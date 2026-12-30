@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://bg0w8vkk10or"]
+
+[ext_resource type="Script" uid="uid://u0qilu18pwv7" path="res://scripts/forest.gd" id="1_8j60k"]
+[ext_resource type="PackedScene" uid="uid://sr5akeulfwqk" path="res://Scenes/player.tscn" id="1_a02cp"]
+[ext_resource type="PackedScene" uid="uid://bqk5ousxfski6" path="res://Collect/stone.tscn" id="2_5ukr8"]
+[ext_resource type="Script" uid="uid://c28fyj1atwdjb" path="res://scripts/hud.gd" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://dvjdj2bgn23va" path="res://Scenes/tree.tscn" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://b4ou2awssfekl" path="res://Scenes/wolf.tscn" id="3_fo5ed"]
+[ext_resource type="Texture2D" uid="uid://b1i2k3w5u14rc" path="res://Assets/Icons/wood_icon.png" id="7_k7acu"]
+[ext_resource type="Texture2D" uid="uid://c8xl7pb525s11" path="res://Assets/Icons/stone_icon.png" id="8_5v1tr"]
+[ext_resource type="Script" uid="uid://ceumffa4agewo" path="res://scripts/inventory.gd" id="9_5v1tr"]
+[ext_resource type="Script" uid="uid://bx8akhdlxeb8m" path="res://scripts/pause_menu.gd" id="10_0fj1v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h7n1j"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jyont"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fo5ed"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_5ukr8"]
+sky_material = SubResource("ProceduralSkyMaterial_fo5ed")
+
+[sub_resource type="Environment" id="Environment_o06y3"]
+background_mode = 2
+sky = SubResource("Sky_5ukr8")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyont"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.5411765, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7n1j"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8980392, 0.5411765, 0.19607843, 1)
+
+[node name="world" type="Node3D" unique_id=625904749]
+script = ExtResource("1_8j60k")
+stone_scene = ExtResource("2_5ukr8")
+tree_scene = ExtResource("3_5a7ea")
+wolf_scene = ExtResource("3_fo5ed")
+day_length_minutes = 20.0
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=696615138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1531132854]
+mesh = SubResource("BoxMesh_h7n1j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=2124309937]
+shape = SubResource("BoxShape3D_jyont")
+
+[node name="Player" parent="." unique_id=483922145 instance=ExtResource("1_a02cp")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1798451666]
+environment = SubResource("Environment_o06y3")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=444548566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, -30, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=974585311 groups=["hud"]]
+script = ExtResource("2_go701")
+
+[node name="WoodLabel" type="Label" parent="HUD" unique_id=1187687522]
+offset_left = 23.0
+offset_right = 112.0
+offset_bottom = 23.0
+text = "Wood: 0"
+
+[node name="StoneLabel" type="Label" parent="HUD" unique_id=148495068]
+offset_left = 23.0
+offset_top = 23.0
+offset_right = 119.0
+offset_bottom = 46.0
+text = "Stones: 0"
+
+[node name="WoodIcon" type="TextureRect" parent="HUD" unique_id=1178775305]
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 22.0
+texture = ExtResource("7_k7acu")
+expand_mode = 1
+
+[node name="WoodIcon2" type="TextureRect" parent="HUD" unique_id=102130089]
+offset_top = 25.0
+offset_right = 20.0
+offset_bottom = 45.0
+texture = ExtResource("8_5v1tr")
+expand_mode = 1
+
+[node name="Inventory" type="Label" parent="HUD" unique_id=1705048087]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_5v1tr")
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Inventory" unique_id=1199757114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.12941177, 0.16862746, 0.8)
+
+[node name="TitleLabel" type="Label" parent="HUD/Inventory" unique_id=1977068262]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 60.0
+offset_right = 656.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 32
+text = "INVENTORY"
+
+[node name="WoodSlot" type="ColorRect" parent="HUD/Inventory" unique_id=686947316]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 406.0
+offset_top = -164.0
+offset_right = 546.0
+offset_bottom = -94.0
+grow_vertical = 2
+color = Color(0.22352941, 0.27450982, 0.3254902, 1)
+
+[node name="WoodIcon" type="TextureRect" parent="HUD/Inventory" unique_id=1978595902]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 179.0
+offset_right = 447.0
+offset_bottom = 211.0
+texture = ExtResource("7_k7acu")
+expand_mode = 1
+
+[node name="WoodAmount" type="Label" parent="HUD/Inventory" unique_id=1294116858]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 181.0
+offset_right = 538.0
+offset_bottom = 209.0
+theme_override_font_sizes/font_size = 20
+text = "Wood: 0"
+
+[node name="StoneSlot" type="ColorRect" parent="HUD/Inventory" unique_id=2021653085]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 566.0
+offset_top = -164.0
+offset_right = 706.0
+offset_bottom = -94.0
+grow_vertical = 2
+color = Color(0.22352941, 0.27450982, 0.3254902, 1)
+
+[node name="StoneIcon" type="TextureRect" parent="HUD/Inventory" unique_id=931648036]
+layout_mode = 0
+offset_left = 575.0
+offset_top = 179.0
+offset_right = 607.0
+offset_bottom = 211.0
+texture = ExtResource("8_5v1tr")
+expand_mode = 1
+
+[node name="StoneAmount" type="Label" parent="HUD/Inventory" unique_id=253530960]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 181.0
+offset_right = 698.0
+offset_bottom = 209.0
+theme_override_font_sizes/font_size = 20
+text = "Stone: 0"
+
+[node name="PauseMenu" type="Control" parent="HUD" unique_id=670179430]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_0fj1v")
+
+[node name="ColorRect" type="ColorRect" parent="HUD/PauseMenu" unique_id=36354966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.09411765, 0.1254902, 0.8)
+
+[node name="MenuButtons" type="VBoxContainer" parent="HUD/PauseMenu" unique_id=1210270149]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -156.0
+offset_top = -124.0
+offset_right = 143.99988
+offset_bottom = 125.999756
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="HUD/PauseMenu/MenuButtons" unique_id=1983203733]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_jyont")
+text = "  GAME PAUSED"
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/MenuButtons" unique_id=98018971]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h7n1j")
+text = "Resume"
+
+[node name="Settingsbutton" type="Button" parent="HUD/PauseMenu/MenuButtons" unique_id=1310925540]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h7n1j")
+text = "Settings"
+
+[node name="SaveQuitButton" type="Button" parent="HUD/PauseMenu/MenuButtons" unique_id=728628160]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h7n1j")
+text = "Save & Quit"
+
+[node name="WorldNameLabel" type="Label" parent="HUD" unique_id=90636636]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=408851805]
+custom_minimum_size = Vector2(200, 40)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -65.0
+offset_right = 202.0
+grow_vertical = 0
+alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/VBoxContainer" unique_id=954038810]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 100.0
+
+[connection signal="pressed" from="HUD/PauseMenu/MenuButtons/ResumeButton" to="HUD/PauseMenu" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="HUD/PauseMenu/MenuButtons/Settingsbutton" to="HUD/PauseMenu" method="_on_settingsbutton_pressed"]
+[connection signal="pressed" from="HUD/PauseMenu/MenuButtons/SaveQuitButton" to="HUD/PauseMenu" method="_on_save_quit_button_pressed"]
