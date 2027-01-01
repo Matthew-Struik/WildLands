@@ -264,6 +264,23 @@ custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
 value = 100.0
 
+[node name="Label" type="Label" parent="HUD/VBoxContainer/HealthBar" unique_id=1668248571]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HP"
+
+[node name="HungerBar" type="ProgressBar" parent="HUD/VBoxContainer" unique_id=551880518]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 100.0
+
+[node name="Label" type="Label" parent="HUD/VBoxContainer/HungerBar" unique_id=1929749276]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FOOD"
+
 [connection signal="pressed" from="HUD/PauseMenu/MenuButtons/ResumeButton" to="HUD/PauseMenu" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="HUD/PauseMenu/MenuButtons/Settingsbutton" to="HUD/PauseMenu" method="_on_settingsbutton_pressed"]
 [connection signal="pressed" from="HUD/PauseMenu/MenuButtons/SaveQuitButton" to="HUD/PauseMenu" method="_on_save_quit_button_pressed"]

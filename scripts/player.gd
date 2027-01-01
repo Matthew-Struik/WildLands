@@ -6,6 +6,8 @@ extends CharacterBody3D
 @export var jump_force = 4.5
 @export var max_health: float = 100.0
 @export var health: float = 100.0
+var hunger: float = 100.0
+var hunger_timer: float = 0.0
 var mouse_sensitivity = 0.002
 
 func _ready():
@@ -37,6 +39,18 @@ func _unhandled_input(event):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta):
+
+	# Hunger system
+	hunger_timer += delta
+
+	if hunger_timer >= 5.0:
+		hunger_timer -= 5.0
+		hunger = max(hunger - 1.0, 0.0)
+
+		var hud = get_tree().get_first_node_in_group("hud")
+		if hud:
+			hud.update_hunger_bar()
+
 	# Gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta

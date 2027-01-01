@@ -37,6 +37,7 @@ func save_game():
 	var save_data = {
 		"wood": 0,
 		"stones": 0,
+		"hunger": 100.0,
 		"player_x": 0.0,
 		"player_y": 0.0,
 		"player_z": 0.0,
@@ -53,6 +54,7 @@ func save_game():
 		save_data["player_x"] = player.global_position.x
 		save_data["player_y"] = player.global_position.y
 		save_data["player_z"] = player.global_position.z
+		save_data["hunger"] = player.hunger
 
 	if world:
 		save_data["world_seed"] = world.world_seed
@@ -125,6 +127,16 @@ func load_game():
 			float(save_data.get("player_y", 0.0)),
 			float(save_data.get("player_z", 0.0))
 		)
+		
+		var saved_hunger = save_data.get("hunger, 100.0")
+		
+		if saved_hunger == null:
+			saved_hunger = 100.0
+
+		player.hunger = float(saved_hunger)
+
+		if hud:
+			hud.update_hunger_bar()
 
 func save_settings():
 	var settings = {
